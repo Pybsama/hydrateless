@@ -82,17 +82,21 @@
     display: none;
   }
 
-  @supports (position-area: block-end) {
+  @supports (inset-inline-start: anchor(self-start)) {
     [data-hl-dropdown-menu] {
       position: fixed;
-      position-area: block-end span-inline-end;
+      position-anchor: auto;
+      inset: auto;
+      inset-block-start: anchor(self-end);
+      inset-inline-start: anchor(self-start);
       position-try-fallbacks: flip-block, flip-inline;
     }
 
     [data-hl-dropdown-menu] :is([role='menu'], [data-hl-submenu])[popover] {
       position: fixed;
       inset: auto;
-      position-area: inline-end span-block-end;
+      inset-block-start: anchor(self-start);
+      inset-inline-start: anchor(self-end);
       position-try-fallbacks: flip-inline, flip-block;
     }
   }
@@ -109,11 +113,12 @@
     display: block;
   }
 
-  @supports (position-area: block-end) {
+  @supports (inset-inline-start: anchor(self-start)) {
     [data-hl-menu] :is([role='menu'], [data-hl-submenu])[popover] {
       position: fixed;
       inset: auto;
-      position-area: block-end span-inline-end;
+      inset-block-start: anchor(self-end);
+      inset-inline-start: anchor(self-start);
       position-try-fallbacks: flip-block, flip-inline;
     }
 
@@ -121,7 +126,8 @@
     [data-hl-menu]
       :is([role='menu'], [data-hl-submenu])
       :is([role='menu'], [data-hl-submenu])[popover] {
-      position-area: inline-end span-block-end;
+      inset-block-start: anchor(self-start);
+      inset-inline-start: anchor(self-end);
       position-try-fallbacks: flip-inline, flip-block;
     }
   }

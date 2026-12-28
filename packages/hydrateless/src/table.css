@@ -80,6 +80,10 @@
     transition: opacity var(--hl-duration-fast) var(--hl-ease-standard);
   }
 
+  .hl-table th[data-hl-sort]:dir(rtl)::after {
+    rotate: -45deg;
+  }
+
   .hl-table th[data-hl-sort]:hover::after {
     opacity: 0.4;
   }
@@ -93,6 +97,10 @@
   .hl-table th[aria-sort='ascending']::after {
     rotate: 225deg;
     translate: 0 0.1em;
+  }
+
+  .hl-table th[aria-sort='ascending']:dir(rtl)::after {
+    rotate: 135deg;
   }
 
   .hl-table tfoot td {

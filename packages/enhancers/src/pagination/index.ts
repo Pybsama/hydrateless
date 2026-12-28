@@ -109,8 +109,8 @@ export const enhancePagination = defineEnhancer<EnhancePaginationOptions, Pagina
 
     const render = () => {
       if (!renders || !list) return;
-      const rtl = isRtl(root);
-      const nodes: HTMLElement[] = [control('prev', rtl ? '\u203A' : '\u2039', options.prevLabel)];
+      // The browser mirrors both angle quotes in right-to-left text.
+      const nodes: HTMLElement[] = [control('prev', '\u2039', options.prevLabel)];
       for (const entry of paginationRange(value, total, options.siblings, options.boundaries)) {
         if (entry === ELLIPSIS) {
           const li = doc.createElement('li');
@@ -124,7 +124,7 @@ export const enhancePagination = defineEnhancer<EnhancePaginationOptions, Pagina
           nodes.push(control(entry, String(entry)));
         }
       }
-      nodes.push(control('next', rtl ? '\u2039' : '\u203A', options.nextLabel));
+      nodes.push(control('next', '\u203A', options.nextLabel));
       list.replaceChildren(...nodes);
     };
     if (renders && list) {

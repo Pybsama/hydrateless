@@ -91,6 +91,10 @@ and canceling a link in a dropdown or the command palette
 Every option is optional. Where a description gives a `data-hl-*` attribute, you
 can set that option in your HTML instead.
 
+When the pagination enhancer renders the controls, the arrows and arrow keys
+follow the [text direction](/guide/rtl#arrow-keys). In a right-to-left section,
+the next page is on the left.
+
 <EnhancerReference />
 
 ## Generated reference

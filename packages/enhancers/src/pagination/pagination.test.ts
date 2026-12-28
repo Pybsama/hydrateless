@@ -68,6 +68,15 @@ describe('enhancePagination', () => {
   });
 
   describe('rendered controls', () => {
+    it('lets the browser mirror the arrows in RTL and reverses the arrow keys', () => {
+      document.body.innerHTML = `<nav dir="rtl" data-hl-pagination data-hl-total="3"><ul></ul></nav>`;
+      enhancePagination(document);
+      expect(el('[data-hl-page="prev"]').textContent).toBe('‹');
+      expect(el('[data-hl-page="next"]').textContent).toBe('›');
+      key(el('[data-hl-page="1"]'), 'ArrowLeft');
+      expect(document.activeElement).toBe(el('[data-hl-page="2"]'));
+    });
+
     it('renders the range from total when the list is empty and re-renders on change', () => {
       document.body.innerHTML = `<nav data-hl-pagination data-hl-total="20"><ul></ul></nav>`;
       const api = enhancePagination(document).api!;

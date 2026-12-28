@@ -66,20 +66,26 @@
 
   /* Submenu chevron: a rotated square corner at the inline end. */
   .hl-menu [role^='menuitem'][aria-haspopup]::after {
+    --_angle: 45deg;
+
     content: '';
     inline-size: 0.4rem;
     block-size: 0.4rem;
     margin-inline-start: auto;
     border-inline-end: 1.5px solid currentcolor;
     border-block-end: 1.5px solid currentcolor;
-    rotate: 45deg;
+    rotate: var(--_angle);
     opacity: 0.6;
+  }
+
+  .hl-menu [role^='menuitem'][aria-haspopup]:dir(rtl)::after {
+    rotate: calc(-1 * var(--_angle));
   }
 
   /* Submenus that open to the side point their chevron that way. */
   .hl-menu[aria-orientation='vertical'] [role^='menuitem'][aria-haspopup]::after,
   .hl-menu :is([role='menu'], [data-hl-submenu]) [role^='menuitem'][aria-haspopup]::after {
-    rotate: -45deg;
+    --_angle: -45deg;
   }
 
   .hl-menu :is([role='menu'], [data-hl-submenu]) {
@@ -147,16 +153,18 @@
     inset: auto;
   }
 
-  @supports (position-area: block-end) {
+  @supports (inset-inline-start: anchor(self-start)) {
     .hl-menu :is([role='menu'], [data-hl-submenu])[popover] {
-      position-area: block-end span-inline-end;
+      inset-block-start: anchor(self-end);
+      inset-inline-start: anchor(self-start);
       position-try-fallbacks: flip-block, flip-inline;
       margin-block: var(--hl-space-1);
     }
 
     .hl-menu[aria-orientation='vertical'] :is([role='menu'], [data-hl-submenu])[popover],
     .hl-menu :is([role='menu'], [data-hl-submenu]) :is([role='menu'], [data-hl-submenu])[popover] {
-      position-area: inline-end span-block-end;
+      inset-block-start: anchor(self-start);
+      inset-inline-start: anchor(self-end);
       position-try-fallbacks: flip-inline, flip-block;
       margin-block: 0;
       margin-inline: var(--hl-space-1);

@@ -49,11 +49,14 @@
     }
   }
 
-  /* Open below the trigger, start-aligned, flipping when cramped. */
-  @supports (position-area: block-end) {
+  /* Align to the local start edge, even when the page runs the other way. */
+  @supports (inset-inline-start: anchor(self-start)) {
     .hl-dropdown-menu {
       position: fixed;
-      position-area: block-end span-inline-end;
+      position-anchor: auto;
+      inset: auto;
+      inset-block-start: anchor(self-end);
+      inset-inline-start: anchor(self-start);
       position-try-fallbacks: flip-block, flip-inline;
       margin-block: var(--hl-space-1);
     }
@@ -95,9 +98,10 @@
     inset: auto;
   }
 
-  @supports (position-area: block-end) {
+  @supports (inset-inline-start: anchor(self-start)) {
     .hl-dropdown-menu :is([role='menu'], [data-hl-submenu])[popover] {
-      position-area: inline-end span-block-end;
+      inset-block-start: anchor(self-start);
+      inset-inline-start: anchor(self-end);
       position-try-fallbacks: flip-inline, flip-block;
       margin-inline: var(--hl-space-1);
     }
@@ -113,6 +117,10 @@
     border-block-end: 1.5px solid currentcolor;
     rotate: -45deg;
     opacity: 0.6;
+  }
+
+  .hl-dropdown-menu [role^='menuitem'][aria-haspopup='menu']:dir(rtl)::after {
+    rotate: 45deg;
   }
 
   .hl-dropdown-menu [role^='menuitem'][aria-expanded='true'] {

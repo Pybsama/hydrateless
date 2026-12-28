@@ -11,7 +11,9 @@
       <h1>Menu</h1>
       <ul class="hl-menu" data-hl-menu role="menubar" aria-label="Main">
         <li role="none">
-          <button type="button" id="file" role="menuitem" data-hl-value="file">File</button>
+          <button type="button" id="file" role="menuitem" aria-haspopup="menu" data-hl-value="file">
+            File
+          </button>
           <ul role="menu" data-hl-submenu aria-label="File" hidden>
             <li role="none">
               <button type="button" role="menuitem" data-hl-value="new">New</button>
@@ -39,7 +41,15 @@
         aria-label="Sidebar"
       >
         <li role="none">
-          <button type="button" id="v-view" role="menuitem" data-hl-value="view">View</button>
+          <button
+            type="button"
+            id="v-view"
+            role="menuitem"
+            aria-haspopup="menu"
+            data-hl-value="view"
+          >
+            View
+          </button>
           <ul role="menu" data-hl-submenu aria-label="View" hidden>
             <li role="none">
               <button type="button" id="v-zoom-in" role="menuitem" data-hl-value="zoom-in">

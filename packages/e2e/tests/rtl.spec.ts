@@ -16,6 +16,14 @@ async function gotoRtl(page: Page, name: Fixture, mode?: 'enhanced' | 'baseline'
   await expect(page.locator('html')).toHaveAttribute('dir', 'rtl');
 }
 
+// By default, leave room on both sides so the browser doesn't need to flip the menu.
+async function setLocalRtl(page: Page, padding = '25%') {
+  await page.locator('main').evaluate((main, space) => {
+    main.setAttribute('dir', 'rtl');
+    main.style.paddingInline = space;
+  }, padding);
+}
+
 /** Left edge of an element's box, polled so entry transitions can settle. */
 function leftEdge(page: Page, selector: string) {
   return expect.poll(async () => (await page.locator(selector).boundingBox())?.x ?? NaN);
@@ -50,7 +58,68 @@ function thumbCenter(page: Page, selector: string): Promise<number> {
   });
 }
 
+/** Direction of the painted corner, clockwise from the right, after rotation. */
+function caretAngle(page: Page, selector: string) {
+  return page.locator(selector).evaluate((element) => {
+    const style = getComputedStyle(element, '::after');
+    const corner = parseFloat(style.borderLeftWidth) > 0 ? 135 : 45;
+    return (corner + parseFloat(style.rotate) + 360) % 360;
+  });
+}
+
 test.describe('right-to-left', () => {
+  test('select and menu carets point down, and a side menu points left', async ({ page }) => {
+    await gotoRtl(page, 'select', 'baseline');
+    expect(await caretAngle(page, '.hl-select-wrapper')).toBe(90);
+    await gotoRtl(page, 'menu', 'baseline');
+    expect(await caretAngle(page, '#file')).toBe(90);
+    expect(await caretAngle(page, '#v-view')).toBe(180);
+  });
+
+  test('the sort arrow still points up and down', async ({ page }) => {
+    await gotoRtl(page, 'table');
+    const name = '[data-hl-sort="name"]';
+    await page.locator(name).click();
+    await expect(page.locator(name)).toHaveAttribute('aria-sort', 'ascending');
+    expect(await caretAngle(page, name)).toBe(270);
+    await page.locator(name).click();
+    expect(await caretAngle(page, name)).toBe(90);
+  });
+
+  for (const mode of ['baseline', 'enhanced'] as const) {
+    test(`dropdown: a local RTL section aligns the right edges (${mode})`, async ({ page }) => {
+      await gotoFixture(page, 'dropdown', mode);
+      await setLocalRtl(page);
+      const trigger = page.locator('#dd-trigger');
+      await trigger.click();
+      await expect(page.locator('#dd-menu')).toBeVisible();
+      const box = await trigger.boundingBox();
+      if (!box) throw new Error('dropdown trigger has no box');
+      await rightEdge(page, '#dd-menu').toBeCloseTo(box.x + box.width, 0);
+    });
+  }
+
+  test('a local RTL dropdown flips when it would run off the left edge', async ({ page }) => {
+    await gotoFixture(page, 'dropdown', 'baseline');
+    await setLocalRtl(page, 'calc(100% - 100px) 0');
+    const trigger = page.locator('#dd-trigger');
+    await trigger.click();
+    const box = await trigger.boundingBox();
+    if (!box) throw new Error('dropdown trigger has no box');
+    await leftEdge(page, '#dd-menu').toBeCloseTo(box.x, 0);
+  });
+
+  test('a vertical menu opens its flyout to the left in a local RTL section', async ({ page }) => {
+    await gotoFixture(page, 'menu');
+    await setLocalRtl(page);
+    const trigger = page.locator('#v-view');
+    await trigger.press('ArrowLeft');
+    await expect(page.locator('#v-zoom-in')).toBeFocused();
+    const box = await trigger.boundingBox();
+    if (!box) throw new Error('menu trigger has no box');
+    await rightEdge(page, '#v-view + [role="menu"]').toBeLessThanOrEqual(box.x);
+  });
+
   test('drawer: side="end" opens on the left edge, side="start" on the right', async ({ page }) => {
     await gotoRtl(page, 'drawer');
     const viewport = page.viewportSize();

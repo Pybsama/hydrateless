@@ -28,6 +28,10 @@
     pointer-events: none;
   }
 
+  .hl-select-wrapper:dir(rtl)::after {
+    rotate: -45deg;
+  }
+
   .hl-select {
     --_height: var(--hl-control-height-md);
     --_font: var(--hl-text-sm);

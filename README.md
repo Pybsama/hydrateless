@@ -44,7 +44,7 @@ Hydrateless is a lightweight component library that delivers accessible, themeab
 - **Dark mode:** Colors are defined once with `light-dark()`; the system preference applies automatically, and `data-hl-theme="light|dark"` overrides it for the page or any subtree.
 - **CSS layers:** All styles use `@layer`, so your custom CSS can override defaults without specificity battles.
 - **Accessible by default:** ARIA roles, keyboard support, focus management, forced-colors support, reduced-motion handling, and skip links are built in.
-- **RTL ready:** Every stylesheet uses logical properties, so drawers, switches, breadcrumbs, and menus mirror correctly under `dir="rtl"`.
+- **RTL ready:** Set `dir="rtl"` on the page or a section. Drawers, switches, breadcrumbs, menus, and pagination follow the local direction.
 - **Modular imports:** Import the full bundle or individual component stylesheets as needed.
 - **Framework parity:** First-class, fully typed component suites for [React](https://hydrateless.com/frameworks/react), [Vue](https://hydrateless.com/frameworks/vue), and [Svelte](https://hydrateless.com/frameworks/svelte) with identical component lists and prop contracts, a single `useEnhancer` escape hatch per framework, and an [Astro](https://hydrateless.com/frameworks/astro) guide.
 - **CDN ready:** Drop in minified CSS and a self-contained auto-initializer from unpkg or jsDelivr. No build step required.

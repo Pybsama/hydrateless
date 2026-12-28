@@ -57,9 +57,9 @@ keep code reading from left to right:
 </article>
 ```
 
-Dropdowns and popovers are the exception. The browser places them by the
-direction of the page, so inside a mixed section they
-[line up with the wrong edge](https://github.com/hydrateless/hydrateless/issues/47).
+A dropdown lines up with the start of its button. In a right-to-left section,
+that's the right edge, even on a left-to-right page. Submenus open to the left.
+If there isn't room, the browser can flip the menu to the other side.
 
 ## Icons
 
